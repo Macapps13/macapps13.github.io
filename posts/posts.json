@@ -1,5 +1,13 @@
 [
   {
+    "slug": "benos-14",
+    "title": "What's new in BenOS 14",
+    "date": "2026-12-16",
+    "summary": "A look inside the Snake network, a simulated lap of an electric race car, Paint, a screensaver and a Terminal with folders.",
+    "file": "benos-14.md",
+    "draft": true
+  },
+  {
     "slug": "building-benos",
     "title": "Building BenOS",
     "date": "2026-11-11",

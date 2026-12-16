@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Not found · BenOS</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/assets/icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500&display=swap">
+<script>
+  try { const p = JSON.parse(localStorage.getItem('benos-prefs') || '{}'); if (p.theme && p.theme !== 'auto') document.documentElement.dataset.theme = p.theme; } catch (e) {}
+</script>
+<style>
+/* Layout: the BenOS desktop with one alert dialog in the middle. */
+:root { --ink: #111; --paper: #fff; --muted: #5a5a5a; --desk: #ececec; --pat: rgba(17, 17, 17, 0.22); --font-pixel: "Pixelify Sans", "Courier New", monospace; --font-body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif; color-scheme: light; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --ink: #f0f0f0; --paper: #141414; --muted: #ababab; --desk: #1f1f1f; --pat: rgba(240, 240, 240, 0.16); color-scheme: dark; } }
+:root[data-theme="dark"] { --ink: #f0f0f0; --paper: #141414; --muted: #ababab; --desk: #1f1f1f; --pat: rgba(240, 240, 240, 0.16); color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body { min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; padding: 16px; color: var(--ink); font: 400 15px/1.6 var(--font-body);
+  background: var(--desk) radial-gradient(circle at 1px 1px, var(--pat) 1px, transparent 1.4px) 0 0 / 8px 8px; }
+.win { width: min(440px, 100%); background: var(--paper); border: 1px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); }
+.bar { height: 26px; border-bottom: 1px solid var(--ink); display: grid; place-items: center; background: repeating-linear-gradient(var(--paper) 0 4px, var(--ink) 4px 5px) 0 6px / 100% 15px no-repeat, var(--paper); }
+.bar h1 { margin: 0; padding: 0 10px; background: var(--paper); font: 500 15px/24px var(--font-pixel); }
+.body { padding: 22px 24px; display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 18px; }
+svg { width: 48px; height: 48px; } .pi { fill: var(--ink); } .pp { fill: var(--paper); }
+p { margin: 0 0 10px; } b { font-weight: 500; overflow-wrap: anywhere; }
+.btns { grid-column: 1 / -1; display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap; }
+a.btn { font: 500 15px/1 var(--font-pixel); padding: 8px 14px; border: 1px solid var(--ink); border-radius: 7px; color: var(--ink); text-decoration: none; background: var(--paper); }
+a.btn.default { box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--ink); margin: 4px; }
+a.btn:hover { background: var(--ink); color: var(--paper); }
+.muted { color: var(--muted); }
+</style>
+</head>
+<body>
+<main class="win" role="alertdialog" aria-labelledby="t" aria-describedby="d">
+  <div class="bar"><h1 id="t">Error 404</h1></div>
+  <div class="body">
+    <svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path class="pp" d="M3 1h7v1h1v1h1v1h1v11H3z"/><path class="pi" d="M2 0h9v1h1v1h1v1h1v13H2zM3 1v14h10V4h-3V1zM11 1v2h2zM5 6h2v2H5zM9 6h2v2H9zM5 11h6v1H5zM4 12h1v1H4zM11 12h1v1h-1z"/></svg>
+    <div id="d">
+      <p>BenOS couldn't find <b id="path">that page</b>.</p>
+      <p class="muted">It may have moved, or the link has a typo. Everything lives on the desktop now.</p>
+    </div>
+    <div class="btns"><a class="btn" href="/#blog">Read the blog</a><a class="btn default" href="/">Go to the desktop</a></div>
+  </div>
+</main>
+<script>document.getElementById('path').textContent = location.pathname;</script>
+</body>
+</html>

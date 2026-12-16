@@ -10,7 +10,31 @@
 <meta property="og:title" content="BenOS · Ben Alvaro">
 <meta property="og:description" content="Software engineer at Bilby Labs and incoming SDE intern at AWS — ML/AI, embedded, iOS and full-stack.">
 <meta property="og:url" content="https://www.benalv.dev">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://www.benalv.dev/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="BenOS: Ben Alvaro's portfolio as a black-and-white desktop, with About and Projects windows open">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.benalv.dev/assets/og-image.png">
+<link rel="canonical" href="https://www.benalv.dev/">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141414" media="(prefers-color-scheme: dark)">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Ben Alvaro",
+  "url": "https://www.benalv.dev/",
+  "jobTitle": "Software Engineer",
+  "worksFor": { "@type": "Organization", "name": "Bilby Labs" },
+  "alumniOf": { "@type": "CollegeOrUniversity", "name": "University of Melbourne" },
+  "homeLocation": { "@type": "Place", "name": "Melbourne, Victoria, Australia" },
+  "knowsAbout": ["Machine learning", "Reinforcement learning", "Embedded systems", "Cloud infrastructure", "iOS development", "Full-stack web development"],
+  "sameAs": ["https://github.com/macapps13", "https://linkedin.com/in/ben-alvaro"]
+}
+</script>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'><rect width='16' height='16' fill='%23fff'/><path d='M3 2h8v1h1v1h1v3h-1v1h1v4h-1v1h-1v1H3z' fill='%23000'/><path d='M5 4h5v3H5zM5 9h6v3H5z' fill='%23fff'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -99,6 +123,7 @@ img { max-width: 100%; }
 /* ---------- Windows ---------- */
 .win { position: absolute; background: var(--paper); border: 1px solid var(--ink); box-shadow: 4px 4px 0 var(--shadow); display: flex; flex-direction: column; min-width: 260px; max-width: calc(100vw - 24px); }
 .win[hidden] { display: none; }
+body:not(.list) .win { max-height: calc(100vh - var(--menu-h) - 24px); max-height: calc(100dvh - var(--menu-h) - 24px); }
 .titlebar { height: 26px; flex: none; display: flex; align-items: center; justify-content: center; position: relative; border-bottom: 1px solid var(--ink); cursor: grab; user-select: none; touch-action: none; padding-inline: 32px; }
 .win.active .titlebar { background: repeating-linear-gradient(var(--paper) 0 4px, var(--ink) 4px 5px) 0 6px / 100% 15px no-repeat, var(--paper); }
 .titlebar:active { cursor: grabbing; }
@@ -309,10 +334,91 @@ body.list .details { padding: 22px 20px; }
   .kv dd { margin-bottom: 8px; }
 }
 
+/* QNet Inspector */
+#brain-canvas { display: block; width: 100%; height: auto; aspect-ratio: 960 / 540; border: 1px solid var(--ink); }
+
+/* Telemetry */
+.tele { display: grid; gap: 12px; }
+.tele-top { display: grid; grid-template-columns: minmax(0, 330px) minmax(0, 1fr); gap: 12px; }
+#tele-map, #tele-trace, #tele-gg { display: block; width: 100%; height: auto; border: 1px solid var(--ink); }
+#tele-map { aspect-ratio: 1 / 1; }
+#tele-gg { aspect-ratio: 1 / 1; max-width: 132px; }
+#tele-trace { aspect-ratio: 1400 / 260; }
+.tele-side { display: grid; gap: 10px; align-content: start; }
+.gauges { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.gauge { border: 1px solid var(--ink); padding: 6px 9px 7px; display: grid; gap: 2px; }
+.gauge .eyebrow { font-size: 11px; }
+.gauge b { font: 700 22px/1 var(--font-pixel); font-variant-numeric: tabular-nums; }
+.gauge small { font: 400 12px/1 var(--font-mono); color: var(--muted); }
+.pedals { display: grid; grid-template-columns: 62px minmax(0, 1fr) 38px; gap: 4px 8px; align-items: center; font: 400 13px/1 var(--font-pixel); }
+.pedals .bar { height: 10px; border: 1px solid var(--ink); position: relative; }
+.pedals .bar i { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--ink); }
+.pedals .v { text-align: right; font: 400 12px/1 var(--font-mono); }
+.gg-row { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 10px; align-items: center; }
+.canlog { background: #111; color: #e8e8e8; border: 1px solid var(--ink); font: 400 12.5px/1.5 var(--font-mono); padding: 6px 10px; height: calc(9em + 14px); overflow: hidden; white-space: pre; }
+.canlog .dim { color: #8f8f8f; }
+@media (max-width: 640px) { .tele-top { grid-template-columns: minmax(0, 1fr); } .canlog { font-size: 11px; } }
+
+/* Paint */
+.paint { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 12px; }
+.tools { display: grid; grid-template-columns: repeat(2, 34px); gap: 4px; align-content: start; }
+.tools button { width: 34px; height: 34px; border: 1px solid var(--ink); background: var(--paper); display: grid; place-items: center; padding: 0; cursor: default; font: 700 13px/1 var(--font-pixel); }
+.tools button svg { width: 20px; height: 20px; }
+.tools button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.tools button[aria-pressed="true"] .pi { fill: var(--paper); }
+.tools button[aria-pressed="true"] .pp { fill: var(--ink); }
+.tools .sep { grid-column: 1 / -1; height: 6px; }
+.pats { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px; margin-top: 10px; }
+.pats button { height: 26px; border: 1px solid var(--ink); padding: 0; background: var(--paper); cursor: default; }
+.pats button[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--ink); }
+.pats canvas { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
+#paint-canvas { display: block; width: 100%; height: auto; aspect-ratio: 400 / 260; border: 1px solid var(--ink); image-rendering: pixelated; touch-action: none; cursor: crosshair; }
+@media (max-width: 520px) { .paint { grid-template-columns: minmax(0, 1fr); } .tools { grid-template-columns: repeat(8, 34px); } .tools .sep { display: none; } }
+
+/* Repos */
+.gh-head { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 14px; align-items: center; }
+.gh-head img { width: 56px; height: 56px; border: 1px solid var(--ink); image-rendering: pixelated; display: block; }
+.gh-stats { display: flex; gap: 16px; flex-wrap: wrap; font: 400 14px/1.3 var(--font-pixel); }
+#gh-langs { display: block; width: 100%; height: 22px; border: 1px solid var(--ink); }
+.gh-key { display: flex; flex-wrap: wrap; gap: 6px 14px; font: 400 13px/1 var(--font-pixel); }
+.gh-key canvas { width: 14px; height: 14px; border: 1px solid var(--ink); vertical-align: middle; margin-right: 6px; image-rendering: pixelated; }
+.repos { list-style: none; margin: 0; padding: 0; }
+.repos li { border-top: 1px solid var(--rule); padding: 12px 0; display: grid; gap: 4px; }
+.repos a.rn { font: 600 16px/1.3 var(--font-body); text-decoration: none; }
+.repos a.rn:hover { text-decoration: underline; }
+.repos .rd { color: var(--muted); max-width: 62ch; }
+.repos .rm { display: flex; flex-wrap: wrap; gap: 4px 14px; font: 400 12.5px/1.3 var(--font-mono); color: var(--muted); }
+
+/* Achievements */
+.ach { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.ach li { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 12px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--rule); }
+.ach li svg { width: 26px; height: 26px; }
+.ach li.locked { color: var(--muted); }
+.ach li.locked svg { opacity: 0.28; }
+.ach b { display: block; font: 500 15px/1.2 var(--font-pixel); }
+.ach small { font-size: 13.5px; }
+.ach-meter { height: 12px; border: 1px solid var(--ink); padding: 1px; }
+.ach-meter i { display: block; height: 100%; background: var(--ink); width: 0; }
+#toasts { position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: 18px; z-index: 1900; display: grid; gap: 10px; pointer-events: none; }
+.toast { pointer-events: auto; display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 12px; align-items: center; background: var(--paper); border: 1px solid var(--ink); box-shadow: 3px 3px 0 var(--shadow); padding: 10px 16px 10px 12px; width: min(320px, calc(100vw - 32px)); animation: toast-in 0.24s steps(4) both; cursor: default; }
+.toast svg { width: 32px; height: 32px; }
+.toast .eyebrow { font-size: 11px; }
+.toast b { display: block; font: 500 16px/1.2 var(--font-pixel); }
+.toast.out { animation: toast-out 0.2s steps(3) both; }
+@keyframes toast-in { from { transform: translateY(14px); opacity: 0; } }
+@keyframes toast-out { to { transform: translateY(14px); opacity: 0; } }
+
+/* Screensaver */
+#saver { position: fixed; inset: 0; z-index: 3000; background: #000; cursor: none; }
+#saver canvas { display: block; width: 100%; height: 100%; }
+
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 </head>
 <body>
+
+<div id="toasts" aria-live="polite"></div>
+<div id="saver" hidden><canvas id="saver-canvas" aria-label="Screensaver: the trained Snake network playing. Move the mouse or press a key to return."></canvas></div>
 
 <div id="boot" hidden>
   <div class="boot-box" role="status" aria-live="polite">
@@ -328,6 +434,8 @@ body.list .details { padding: 22px 20px; }
     <ul hidden>
       <li><button type="button" data-cmd="open:aboutos">About BenOS</button></li>
       <li><button type="button" data-cmd="open:settings">Appearance…</button></li>
+      <li><button type="button" data-cmd="open:achievements" id="m-ach">Achievements…</button></li>
+      <li><button type="button" data-cmd="saver">Start Screensaver</button></li>
       <li class="sep"></li>
       <li><button type="button" data-cmd="restart">Restart</button></li>
     </ul>
@@ -361,6 +469,10 @@ body.list .details { padding: 22px 20px; }
       <li><button type="button" data-cmd="open:blog">Blog</button></li>
       <li class="sep"></li>
       <li><button type="button" data-cmd="open:snake">Snake.app</button></li>
+      <li><button type="button" data-cmd="open:telemetry">Telemetry.app</button></li>
+      <li><button type="button" data-cmd="open:brain">QNet Inspector</button></li>
+      <li><button type="button" data-cmd="open:paint">Paint</button></li>
+      <li><button type="button" data-cmd="open:repos">GitHub</button></li>
       <li><button type="button" data-cmd="open:terminal">Terminal</button></li>
       <li><button type="button" data-cmd="basketball">Predictor.app</button></li>
     </ul>
@@ -427,7 +539,7 @@ body.list .details { padding: 22px 20px; }
             <li>Built for Formula SAE-A at Tailem Bend, South Australia.</li>
           </ul></div>
           <div class="p-sec"><h4>Built with</h4><div class="stack-line">C · Zephyr RTOS · Python · Embedded Systems</div></div>
-          <div class="btn-row"><a class="btn" href="https://www.instagram.com/melbourneuniracing/" target="_blank" rel="noopener">View the team ↗</a></div>
+          <div class="btn-row"><button class="btn default" type="button" data-cmd="open:telemetry">Open Telemetry.app</button><a class="btn" href="https://www.instagram.com/melbourneuniracing/" target="_blank" rel="noopener">View the team ↗</a></div>
         </article>
 
         <article class="pdetail" id="p-basketball" role="tabpanel" aria-label="Basketball Predictor">
@@ -471,7 +583,7 @@ body.list .details { padding: 22px 20px; }
             <li>The trained Snake agent runs live in this site as Snake.app.</li>
           </ul></div>
           <div class="p-sec"><h4>Built with</h4><div class="stack-line">Python · PyTorch · PyGame · Reinforcement Learning</div></div>
-          <div class="btn-row"><button class="btn default" type="button" data-cmd="open:snake">Run Snake.app</button><button class="btn" type="button" data-cmd="open:video">Watch demo</button><a class="btn" href="https://github.com/Macapps13/SnakeAI" target="_blank" rel="noopener">Source ↗</a></div>
+          <div class="btn-row"><button class="btn default" type="button" data-cmd="open:snake">Run Snake.app</button><button class="btn" type="button" data-cmd="open:brain">Inspect the network</button><button class="btn" type="button" data-cmd="open:video">Watch demo</button><a class="btn" href="https://github.com/Macapps13/SnakeAI" target="_blank" rel="noopener">Source ↗</a></div>
         </article>
 
         <article class="pdetail" id="p-f1" role="tabpanel" aria-label="F1 Analytics Platform">
@@ -577,6 +689,7 @@ body.list .details { padding: 22px 20px; }
       <div class="snake-row">
         <div class="seg" role="group" aria-label="Who plays"><button type="button" id="mode-ai" aria-pressed="true">Trained</button><button type="button" id="mode-learn" aria-pressed="false">Learning</button><button type="button" id="mode-you" aria-pressed="false">You play</button></div>
         <span id="s-hint" class="muted" style="font-size:14px">Arrows or WASD</span>
+        <button class="btn" type="button" data-cmd="open:brain" style="padding:6px 10px;font-size:14px">Inspect network</button>
       </div>
       <div class="learn" id="learn" hidden>
         <div class="snake-row"><span>Exploring <b id="l-eps">40%</b></span><span>Memory <b id="l-mem">0</b></span><span>Avg of 10 <b id="l-avg">–</b></span><button class="btn" type="button" id="l-reset">Start over</button></div>
@@ -629,6 +742,11 @@ body.list .details { padding: 22px 20px; }
         <label><input type="radio" name="pattern" value="plain" id="pt-plain"> Plain</label>
         <label><input type="radio" name="pattern" value="dither" id="pt-dither"> Classic</label>
       </div></fieldset>
+      <fieldset class="cp-group"><legend>Screensaver</legend><div class="cp-opts">
+        <label><input type="radio" name="saver" value="2" id="sv-2"> After 2 min</label>
+        <label><input type="radio" name="saver" value="5" id="sv-5"> After 5 min</label>
+        <label><input type="radio" name="saver" value="off" id="sv-off"> Never</label>
+      </div></fieldset>
       <fieldset class="cp-group"><legend>Text size</legend><div class="cp-opts">
         <label><input type="radio" name="size" value="std" id="sz-std"> Standard</label>
         <label><input type="radio" name="size" value="large" id="sz-large"> Large</label>
@@ -671,10 +789,81 @@ body.list .details { padding: 22px 20px; }
   <section class="win" id="win-aboutos" data-w="360" hidden aria-labelledby="t-aboutos">
     <div class="titlebar"><button class="closebox" type="button" aria-label="Close About BenOS"></button><h2 id="t-aboutos">About BenOS</h2></div>
     <div class="win-body prose">
-      <p class="h-pixel" style="margin-bottom:8px">BenOS 13</p>
+      <p class="h-pixel" style="margin-bottom:8px">BenOS 14</p>
       <p>My portfolio, built by hand with HTML, CSS and JavaScript. No frameworks and no build step.</p>
+      <p><b>New in 14:</b> Telemetry.app, the QNet Inspector, Paint, a live GitHub window, a Snake screensaver, achievements, and a Terminal with folders you can <code>cd</code> into.</p>
       <p class="muted">Snake.app runs a JavaScript port of my DQN with its trained weights.</p>
     </div>
+  </section>
+
+  <section class="win" id="win-brain" data-w="660" hidden aria-labelledby="t-brain">
+    <div class="titlebar"><button class="closebox" type="button" aria-label="Close QNet Inspector"></button><h2 id="t-brain">QNet Inspector</h2></div>
+    <div class="win-body stack">
+      <p class="prose" style="margin:0">The Snake network, live. Each move, the 11 inputs on the left feed 256 hidden units (the grid, darker is stronger) and the network scores the three moves on the right. Lines show the strongest connections in use right now.</p>
+      <canvas id="brain-canvas" width="960" height="540" role="img" aria-label="Live diagram of the Snake network's inputs, hidden layer and outputs"></canvas>
+      <div class="snake-row"><span>Weights <b id="b-src">Trained</b></span><span>Firing <b id="b-fire">0</b> of 256</span><span>Move <b id="b-move">–</b></span><button class="btn" type="button" data-cmd="open:snake" style="padding:6px 10px;font-size:14px">Open Snake.app</button></div>
+    </div>
+    <div class="statusbar"><span id="b-note">Follows whatever Snake.app is playing</span><span>11 → 256 → 3</span></div>
+  </section>
+
+  <section class="win" id="win-telemetry" data-w="740" hidden aria-labelledby="t-tele">
+    <div class="titlebar"><button class="closebox" type="button" aria-label="Close Telemetry"></button><h2 id="t-tele">Telemetry.app · M26</h2></div>
+    <div class="win-body tele">
+      <div class="tele-top">
+        <canvas id="tele-map" width="760" height="760" role="img" aria-label="Track map with the car's position"></canvas>
+        <div class="tele-side">
+          <div class="gauges">
+            <div class="gauge"><span class="eyebrow">Speed</span><b id="t-speed">0</b><small>km/h</small></div>
+            <div class="gauge"><span class="eyebrow">Motor</span><b id="t-rpm">0</b><small>rpm</small></div>
+            <div class="gauge"><span class="eyebrow">Pack</span><b id="t-volt">0</b><small id="t-amps">0 A</small></div>
+            <div class="gauge"><span class="eyebrow">Charge</span><b id="t-soc">100%</b><small id="t-temp">motor 40 °C</small></div>
+          </div>
+          <div class="pedals">
+            <span>Throttle</span><span class="bar"><i id="t-thr"></i></span><span class="v" id="t-thr-v">0%</span>
+            <span>Brake</span><span class="bar"><i id="t-brk"></i></span><span class="v" id="t-brk-v">0%</span>
+          </div>
+          <div class="gg-row"><canvas id="tele-gg" width="300" height="300" role="img" aria-label="Friction circle: lateral and longitudinal g"></canvas>
+            <dl class="kv" style="font-size:14px"><dt>Lap</dt><dd id="t-lap">1</dd><dt>Time</dt><dd id="t-time">0.00</dd><dt>Best</dt><dd id="t-best">–</dd><dt>g</dt><dd id="t-g">0.0</dd></dl></div>
+        </div>
+      </div>
+      <canvas id="tele-trace" width="1400" height="260" role="img" aria-label="Speed over the lap, with throttle and brake"></canvas>
+      <div class="snake-row">
+        <button class="btn play" type="button" id="t-play">Pause</button>
+        <div class="seg" role="group" aria-label="Playback speed"><button type="button" data-tspeed="1" aria-pressed="true">1×</button><button type="button" data-tspeed="2" aria-pressed="false">2×</button><button type="button" data-tspeed="5" aria-pressed="false">5×</button></div>
+        <div class="seg" role="group" aria-label="Driver"><button type="button" data-tgrip="0.9" aria-pressed="false">Cautious</button><button type="button" data-tgrip="1" aria-pressed="true">Push</button><button type="button" data-tgrip="1.08" aria-pressed="false">Quali</button></div>
+      </div>
+      <div class="canlog" id="t-can" aria-label="CAN bus log" role="log"></div>
+    </div>
+    <div class="statusbar"><span>Simulated: a lap-time model on a made-up circuit, not data from the car</span><span id="t-dist">0 m</span></div>
+  </section>
+
+  <section class="win" id="win-paint" data-w="660" hidden aria-labelledby="t-paint">
+    <div class="titlebar"><button class="closebox" type="button" aria-label="Close Paint"></button><h2 id="t-paint">Paint · untitled</h2></div>
+    <div class="win-body">
+      <div class="paint">
+        <div class="tools" id="paint-tools" role="toolbar" aria-label="Tools"></div>
+        <div>
+          <canvas id="paint-canvas" width="400" height="260" aria-label="Drawing canvas"></canvas>
+          <div class="pats" id="paint-pats" role="group" aria-label="Patterns"></div>
+        </div>
+      </div>
+    </div>
+    <div class="statusbar"><span id="paint-status">Pencil</span><span>⌘Z undo · saved in this browser</span></div>
+  </section>
+
+  <section class="win resizable" id="win-repos" data-w="580" data-h="620" hidden aria-labelledby="t-repos">
+    <div class="titlebar"><button class="closebox" type="button" aria-label="Close GitHub"></button><h2 id="t-repos">GitHub · macapps13</h2></div>
+    <div class="win-body stack" id="gh-body"><p class="muted">Asking GitHub…</p></div>
+    <div class="statusbar"><span id="gh-status">Live from api.github.com</span><a href="https://github.com/macapps13" target="_blank" rel="noopener" style="color:inherit">Open on GitHub ↗</a></div>
+  </section>
+
+  <section class="win resizable" id="win-achievements" data-w="440" data-h="600" hidden aria-labelledby="t-ach">
+    <div class="titlebar"><button class="closebox" type="button" aria-label="Close Achievements"></button><h2 id="t-ach">Achievements</h2></div>
+    <div class="win-body stack">
+      <div><div class="snake-row" style="margin-bottom:8px"><span>Found <b id="ach-n">0</b> of <b id="ach-t">0</b></span><button class="btn" type="button" id="ach-reset" style="padding:5px 10px;font-size:14px">Reset</button></div><div class="ach-meter"><i id="ach-bar"></i></div></div>
+      <ul class="ach" id="ach-list"></ul>
+    </div>
+    <div class="statusbar"><span>Saved in this browser</span><span>Hints are vague on purpose</span></div>
   </section>
 
   <nav class="icons" aria-label="Desktop">
@@ -686,6 +875,9 @@ body.list .details { padding: 22px 20px; }
     <a class="icon" href="BenAlvaroResume.pdf" target="_blank" rel="noopener"><span data-icon="pdf"></span><span class="label">Resume.pdf</span></a>
     <button class="icon" type="button" data-cmd="open:mail"><span data-icon="mail"></span><span class="label">Contact</span></button>
     <button class="icon" type="button" data-cmd="open:snake"><span data-icon="snake"></span><span class="label">Snake.app</span></button>
+    <button class="icon" type="button" data-cmd="open:telemetry"><span data-icon="gauge"></span><span class="label">Telemetry</span></button>
+    <button class="icon" type="button" data-cmd="open:paint"><span data-icon="brush"></span><span class="label">Paint</span></button>
+    <button class="icon" type="button" data-cmd="open:repos"><span data-icon="branch"></span><span class="label">GitHub</span></button>
     <a class="icon" href="basketball.html"><span data-icon="ball"></span><span class="label">Predictor</span></a>
     <button class="icon" type="button" data-cmd="open:terminal"><span data-icon="term"></span><span class="label">Terminal</span></button>
     <button class="icon" type="button" data-cmd="open:trash"><span data-icon="trash"></span><span class="label">Trash</span></button>
@@ -704,14 +896,17 @@ body.list .details { padding: 22px 20px; }
   const root = document.documentElement;
 
   // ---------- Preferences ----------
-  const prefs = { theme: 'auto', pattern: 'dots', size: 'std' };
+  const prefs = { theme: 'auto', pattern: 'dots', size: 'std', saver: '2' };
+  // Tiny event bus: windows opening, games ending, commands typed. Achievements listen to it.
+  const emit = (type, detail = {}) => document.dispatchEvent(new CustomEvent('benos', { detail: Object.assign({ type }, detail) }));
   try { Object.assign(prefs, JSON.parse(localStorage.getItem('benos-prefs') || '{}')); } catch (e) {}
   function applyPrefs() {
     if (prefs.theme === 'auto') delete root.dataset.theme; else root.dataset.theme = prefs.theme;
     root.dataset.pattern = prefs.pattern;
     root.dataset.size = prefs.size;
-    ['theme', 'pattern', 'size'].forEach(k => $$(`input[name="${k}"]`).forEach(i => { i.checked = i.value === prefs[k]; }));
+    ['theme', 'pattern', 'size', 'saver'].forEach(k => $$(`input[name="${k}"]`).forEach(i => { i.checked = i.value === prefs[k]; }));
     paletteDirty = true;
+    emit('prefs', { prefs });
   }
   let paletteDirty = true;
   $$('#win-settings input').forEach(i => i.addEventListener('change', () => {
@@ -741,6 +936,22 @@ body.list .details { padding: 22px 20px; }
     case: ['','','     ######','     #....#',' ##############',' #............#',' #............#',' ######..######',' #....####....#',' #............#',' #............#',' #............#',' ##############'],
     cloud: ['','','','      ####','     #....#','  ###......#',' #..........##',' #............#','#.............#','#.............#',' #############'],
     book: [' ############',' #.#........#',' ##.........#',' #.#.######.#',' ##.........#',' #.#.######.#',' ##.........#',' #.#.####...#',' ##.........#',' #.#........#',' ##.........#',' #.#........#',' ############'],
+    gauge: ['','','     ######','   ##......##','  #..#....#..#',' #............#',' #.#........#.#','#.........##...#','#........##....#','#.......##.....#','#......###.....#','#......###.....#','################'],
+    brush: ['            ###','           #..#','          #..#','         #..#','        #..#','       #..#','      ####','     #..#','    #...#','   #...#','  #...#',' #..##','####'],
+    branch: ['','   ##      ##','  #..#    #..#','  #..#    #..#','   ##      ##','   #        #','   #        #','   #       #','   #     ##','   #   ##','   # ##','   ##','   ##','  #..#','  #..#','   ##'],
+    trophy: ['','  ############','###..........###','#.#..........#.#','#.#..........#.#',' ##..........##','  #..........#','   #........#','    ##....##','      #..#','      #..#','     #....#','   ##########','   #........#','   ##########'],
+    lock: ['','     ######','    #......#','   #..####..#','   #.#    #.#','   #.#    #.#','  ############','  #..........#','  #....##....#','  #....##....#','  #.....#....#','  #..........#','  ############'],
+    pencil: ['','           ##','          #..#','         #..#','        #..#','       #..#','      #..#','     #..#','    #..#','   #..#','  ###','  ##','  #'],
+    eraser: ['','','','       #######','      #......#','     #......##','    #......#.#','   ########..#','   #......#.#','   #......##','   ########'],
+    line: ['','','              #','             #','           ##','         ##','       ##','     ##','   ##','  #',' #'],
+    rect: ['','','','  ############','  #..........#','  #..........#','  #..........#','  #..........#','  #..........#','  #..........#','  ############'],
+    frect: ['','','','  ############','  ############','  ############','  ############','  ############','  ############','  ############','  ############'],
+    oval: ['','','     ######','   ##......##','  #..........#',' #............#',' #............#',' #............#','  #..........#','   ##......##','     ######'],
+    bucket: ['','     ##','    #..#','   #....#','  #......#',' #........#','#..........#',' #........#.#','  #......#..#','   #....# ##.#','    #..#   ##','     ##'],
+    spray: ['','  #   #','    #','  #  #  ####','     #  #..#','   #   ######','       #....#','       #....#','       #....#','       #....#','       #....#','       ######'],
+    undo: ['','','     #','    ##','   #########','  ##........#','   ##.......#','    #       #','     #      #','            #','       #####'],
+    save: ['','',' ############',' #.#......#.#',' #.#......#.#',' #.#......#.#',' #.########.#',' #..........#',' #.########.#',' #.#....#.#.#',' #.#....#.#.#',' ############'],
+    clear: ['','','  ##      ##','   ##    ##','    ##  ##','     ####','      ##','     ####','    ##  ##','   ##    ##','  ##      ##'],
     cap: ['','','       ##','     ##..##','   ##......##',' ##..........##','#..............#',' ##..........##','   ##......##  #','   #.##..##.#  #','   #...##...#  #','   #........# ###','    ########'],
   };
   function bitmapSVG(rows) {
@@ -780,6 +991,8 @@ body.list .details { padding: 22px 20px; }
     const y = Math.max(16, Math.min(56 + cascade * 28, dh - (height || 320) - 16));
     cascade = (cascade + 1) % 6;
     setBox(w, x, y, width, height);
+    // Tall windows without a set height: pull them up so the bottom fits.
+    if (!height && y + w.offsetHeight > dh - 16) w.style.top = Math.max(12, dh - w.offsetHeight - 16) + 'px';
   }
   function layoutDefault() {
     const dw = desktop.clientWidth, dh = desktop.clientHeight;
@@ -800,6 +1013,7 @@ body.list .details { padding: 22px 20px; }
     focusWin(w);
     if (isList() && w.hasAttribute('data-core')) w.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
     if (wasHidden) w.dispatchEvent(new Event('winopen'));
+    emit('open', { id });
     const input = w.querySelector('input[type=text]');
     if (input) setTimeout(() => input.focus({ preventScroll: true }), 30);
     return w;
@@ -880,6 +1094,7 @@ body.list .details { padding: 22px 20px; }
     if (cmd === 'tidy') return tidy();
     if (cmd === 'find') return openFind();
     if (cmd === 'restart') return boot(true);
+    if (cmd === 'saver') return window.BenOS && BenOS.saver && BenOS.saver.start();
   }
   $$('[data-cmd]').forEach(el => el.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); run(el.dataset.cmd); }));
   document.addEventListener('keydown', e => {
@@ -970,6 +1185,8 @@ body.list .details { padding: 22px 20px; }
     ['Terminal', 'open:terminal', 'term', 'App'], ['Predictor.app', 'basketball', 'ball', 'App'], ['Appearance', 'open:settings', 'doc', 'Settings'],
     ['MUR M26 Race Car', 'proj:m26', 'car', 'Project'], ['Basketball Predictor', 'proj:basketball', 'ball', 'Project'], ['SwiftUI Gym Tracker', 'proj:gym', 'phone', 'Project'],
     ['CISSA Web Application', 'proj:cissa', 'globe', 'Project'], ['AI Snake Player', 'proj:snake', 'snake', 'Project'], ['F1 Analytics Platform', 'proj:f1', 'flag', 'Project'],
+    ['Telemetry.app', 'open:telemetry', 'gauge', 'App'], ['QNet Inspector', 'open:brain', 'chip', 'App'], ['Paint', 'open:paint', 'brush', 'App'],
+    ['GitHub repositories', 'open:repos', 'branch', 'Live'], ['Achievements', 'open:achievements', 'trophy', 'Window'], ['Screensaver', 'saver', 'snake', 'Fun'],
     ['Gym screenshots', 'open:gallery', 'phone', 'Media'], ['Snake AI demo video', 'open:video', 'snake', 'Media'], ['Resume.pdf', 'resume', 'pdf', 'File'],
   ];
   const findIn = $('#find-in'), findList = $('#find-list');
@@ -993,22 +1210,119 @@ body.list .details { padding: 22px 20px; }
   // ---------- Terminal ----------
   const out = $('#term-out'), input = $('#term-in'), term = $('#term');
   const hist = []; let hi = 0;
-  const esc = s => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+  const bootedAt = Date.now();
+  const esc = s => String(s).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
   const print = html => { out.innerHTML += html + '\n'; term.scrollTop = term.scrollHeight; };
-  const OPENABLE = { about: 'about', projects: 'projects', timeline: 'timeline', now: 'now', 'now.txt': 'now', blog: 'blog', snake: 'snake', 'snake.app': 'snake', mail: 'mail', contact: 'mail', trash: 'trash', gym: 'gallery', screenshots: 'gallery', video: 'video', settings: 'settings', appearance: 'settings' };
+  const OPENABLE = { about: 'about', projects: 'projects', timeline: 'timeline', now: 'now', 'now.txt': 'now', blog: 'blog', snake: 'snake', 'snake.app': 'snake', mail: 'mail', contact: 'mail', trash: 'trash', gym: 'gallery', screenshots: 'gallery', video: 'video', settings: 'settings', appearance: 'settings',
+    telemetry: 'telemetry', 'telemetry.app': 'telemetry', paint: 'paint', 'paint.app': 'paint', github: 'repos', repos: 'repos', 'github.app': 'repos', brain: 'brain', qnet: 'brain', inspector: 'brain', 'qnet.app': 'brain', achievements: 'achievements' };
+
+  // A small read-only filesystem built from the page itself, so it never goes stale.
+  const clean = t => t.replace(/\s+/g, ' ').trim();
+  const projText = a => {
+    const L = [clean($('h3', a).textContent).toUpperCase(), clean($('.eyebrow', a).textContent), ''];
+    $$('.prose p', a).forEach(p => L.push(clean(p.textContent), ''));
+    $$('.p-sec', a).forEach(sec => {
+      const h = $('h4', sec), lis = $$('li', sec), line = $('.stack-line', sec);
+      if (!lis.length && !line) return;
+      L.push(clean(h.textContent));
+      lis.forEach(li => L.push('  - ' + clean(li.textContent)));
+      if (line) L.push('  ' + clean(line.textContent));
+      L.push('');
+    });
+    return L.join('\n').trim();
+  };
+  const FSROOT = { type: 'dir', kids: {} };
+  function buildFS() {
+    const k = FSROOT.kids;
+    k['about.txt'] = { type: 'file', text: () => [clean($('.about-name').textContent), clean($('.about-role').textContent), '', clean($('#win-about .prose').textContent), '', 'Currently:', ...$$('#win-about .now-list li').map(li => '  - ' + clean(li.textContent))].join('\n') };
+    k['now.txt'] = { type: 'file', text: () => $$('#win-now p').map(p => clean(p.textContent)).join('\n\n'), open: 'now' };
+    k['timeline.txt'] = { type: 'file', open: 'timeline', text: () => $$('.tl > li').map(li => `${clean($('.when', li).textContent).padEnd(26)} ${clean($('h3', li).textContent)}\n${' '.repeat(27)}${clean($('.where', li).textContent)}`).join('\n') };
+    k['contact.txt'] = { type: 'file', open: 'mail', text: () => 'email     me@benalv.dev\nlinkedin  linkedin.com/in/ben-alvaro\ngithub    github.com/macapps13' };
+    k['resume.pdf'] = { type: 'file', binary: true, open: 'resume' };
+    k['.secrets'] = { type: 'file', hidden: true, text: () => { emit('secrets'); return 'There are no secrets here. Just a strong preference for\ntabs in Python, which is not a real preference.\n\n(But you did find a hidden file. Nice.)'; } };
+    const pj = { type: 'dir', kids: {} };
+    $$('.pdetail').forEach(a => { const id = a.id.slice(2); pj.kids[id + '.txt'] = { type: 'file', text: () => projText(a), open: 'proj:' + id }; });
+    k.projects = pj;
+    const apps = { type: 'dir', kids: {} };
+    [['snake.app', 'snake'], ['telemetry.app', 'telemetry'], ['paint.app', 'paint'], ['qnet.app', 'brain'], ['github.app', 'repos'], ['terminal.app', 'terminal'], ['predictor.app', 'basketball']].forEach(([n, w]) => { apps.kids[n] = { type: 'app', open: w }; });
+    k.apps = apps;
+    k.blog = { type: 'dir', kids: {}, lazy: true };
+  }
+  buildFS();
+  let cwd = [];
+  const pathStr = p => '~' + (p.length ? '/' + p.join('/') : '');
+  const promptStr = () => `ben@benos ${pathStr(cwd)} %`;
+  const setPrompt = () => { $('#term .line span').textContent = promptStr(); };
+  function resolve(arg) {
+    let parts = arg ? String(arg).split('/') : [];
+    let p = arg && (arg.startsWith('~') || arg.startsWith('/')) ? [] : cwd.slice();
+    if (arg && arg.startsWith('~')) parts[0] = '';
+    for (const seg of parts) {
+      if (!seg || seg === '.') continue;
+      if (seg === '..') p.pop(); else p.push(seg);
+    }
+    let node = FSROOT;
+    for (const seg of p) { node = node && node.type === 'dir' ? node.kids[seg] : null; if (!node) return { path: p, node: null }; }
+    return { path: p, node };
+  }
+  async function fillBlog() {
+    const list = await loadPosts();
+    const b = FSROOT.kids.blog; b.lazy = false;
+    list.forEach(p => { b.kids[p.slug + '.md'] = { type: 'file', post: p }; });
+  }
+  const listDir = (node, all) => Object.keys(node.kids).filter(n => all || !node.kids[n].hidden).sort()
+    .map(n => node.kids[n].type === 'dir' ? `<b>${n}/</b>` : node.kids[n].type === 'app' ? `<i>${n}</i>` : n);
+  function tree(node, pre = '') {
+    const names = Object.keys(node.kids).filter(n => !node.kids[n].hidden).sort();
+    return names.map((n, i) => {
+      const last = i === names.length - 1, kid = node.kids[n];
+      const line = pre + (last ? '└── ' : '├── ') + (kid.type === 'dir' ? `<b>${n}/</b>` : n);
+      return kid.type === 'dir' ? [line, tree(kid, pre + (last ? '    ' : '│   '))].filter(Boolean).join('\n') : line;
+    }).join('\n');
+  }
+  function openNode(node) {
+    if (node.post) return openPost(node.post.slug);
+    if (node.open) return run(node.open === 'resume' ? 'resume' : node.open === 'basketball' ? 'basketball' : node.open.startsWith('proj:') ? node.open : 'open:' + node.open);
+  }
+  const FORTUNES = [
+    'The car is only as fast as its slowest CAN message.',
+    'Exploration rate: 0%. Confidence: unearned.',
+    'There are two hard problems: naming things, cache invalidation, and off-by-one errors.',
+    'A model that is right 55% of the time is a model. A model that is right 99% of the time is a leak.',
+    'Ship it on Friday, and you will learn things about yourself.',
+    'Every snake eventually meets its own tail. Make the run count.',
+    'git commit -m "final" is never final.',
+    'Fair odds are what the model thinks. Market odds are what everyone else thinks.',
+    'If the telemetry looks perfect, check the sensor.',
+    'A dedicated database per clinic: sleep well.',
+  ];
+  const MAN = {
+    ls: 'ls [-a] [dir]      list a folder. -a shows hidden files too.',
+    cd: 'cd [dir]           change folder. cd .. goes up, cd ~ goes home.',
+    cat: 'cat <file>         print a file. Try cat about.txt or cat projects/m26.txt',
+    open: 'open <name|file>   open a window, app or file in BenOS.',
+    tree: 'tree               draw the whole filesystem.',
+    fortune: 'fortune            a line of questionable wisdom.',
+    theme: 'theme dark|light|auto   change the colours.',
+    read: 'read <slug>        open a blog post. "blog" lists them.',
+  };
   const cmds = {
     help: () => print(`<span class="dim">Commands</span>
   whoami           who is this
+  ls, cd, cat, pwd look around (try ls -a)
+  tree             the whole filesystem
   projects         list my projects
-  open &lt;name&gt;      open a window (projects, timeline, now, blog, snake, gym…)
-  blog             list blog posts
-  read &lt;slug&gt;      read a blog post
-  open resume      open Resume.pdf
-  open predictor   go to the live Basketball Predictor
+  open &lt;name&gt;      open a window, app or file
+  blog, read       list and read blog posts
+  telemetry        M26 lap telemetry (simulated)
+  brain            look inside the Snake network
+  paint            draw something
+  github           my repositories, live
+  screensaver      take a break
+  achievements     what you've found so far
   theme dark|light switch the theme
   benfetch         system info
-  contact          how to reach me
-  clear            clear the screen`),
+  fortune, uptime, history, man &lt;cmd&gt;, clear`),
     whoami: () => print('Ben Alvaro, software engineer at Bilby Labs and incoming SDE intern at AWS. Melbourne.'),
     blog: () => loadPosts().then(list => print(list.length ? list.map(p => `${p.date}  ${esc(p.title)}\n            <span class="dim">read ${p.slug}</span>`).join('\n') : 'No posts yet.')),
     read: a => { const sl = (a[0] || '').toLowerCase(); loadPosts().then(list => { if (list.some(p => p.slug === sl)) { openPost(sl); print(`Opening ${esc(sl)}…`); } else print('No post with that name. Type blog to list posts.'); }); },
@@ -1018,21 +1332,64 @@ gym          SwiftUI Gym Tracker: native iOS lifting tracker
 cissa        CISSA Web Application: events, community and jobs
 snake        AI Snake Player: DQN agent
 f1           F1 Analytics Platform: what drives lap times
-<span class="dim">Type "open snake" or press ⌘K to jump to one.</span>`),
-    ls: () => cmds.projects(),
-    open: a => {
-      const t = (a[0] || '').toLowerCase();
+<span class="dim">Type "open m26", "cat projects/m26.txt" or press ⌘K.</span>`),
+    ls: async a => {
+      const all = a.includes('-a') || a.includes('-la') || a.includes('-al'), target = a.find(x => !x.startsWith('-'));
+      const { node } = resolve(target || '');
+      if (!node) return print(`ls: ${esc(target)}: No such file or directory`);
+      if (node.type !== 'dir') return print(esc(target));
+      if (node.lazy) await fillBlog();
+      const items = listDir(node, all);
+      print(all ? ['<b>./</b>', '<b>../</b>', ...items].join('\n') : items.join('    ') || '<span class="dim">(empty)</span>');
+    },
+    dir: a => cmds.ls(a),
+    cd: a => {
+      const { path, node } = resolve(a[0] || '~');
+      if (!node) return print(`cd: no such file or directory: ${esc(a[0])}`);
+      if (node.type !== 'dir') return print(`cd: not a directory: ${esc(a[0])}`);
+      cwd = path; setPrompt();
+    },
+    pwd: () => print('/Users/ben' + (cwd.length ? '/' + cwd.join('/') : '')),
+    tree: async () => { await fillBlog(); print('<b>~</b>\n' + tree(FSROOT)); },
+    cat: async a => {
+      if (!a[0]) return print('usage: cat &lt;file&gt;');
+      const { node } = resolve(a[0]);
+      if (!node && a[0].startsWith('blog/')) await fillBlog();
+      const n = node || resolve(a[0]).node;
+      if (!n) return print(`cat: ${esc(a[0])}: No such file or directory`);
+      if (n.type === 'dir') return print(`cat: ${esc(a[0])}: Is a directory`);
+      if (n.type === 'app') return print(`cat: ${esc(a[0])}: It's an app. Try: open ${esc(a[0])}`);
+      if (n.binary) return print(`cat: ${esc(a[0])}: Binary file. Try: open ${esc(a[0])}`);
+      if (n.post) {
+        try { const r = await fetch('posts/' + (n.post.file || n.post.slug + '.md'), { cache: 'no-cache' }); print(esc((await r.text()).trim())); }
+        catch (e) { print('cat: could not load that post.'); }
+        return;
+      }
+      print(esc(n.text()));
+    },
+    less: a => cmds.cat(a), more: a => cmds.cat(a),
+    open: async a => {
+      const raw = a[0] || '', t = raw.toLowerCase();
+      if (!t) return print('usage: open &lt;name|file&gt;');
       if (t === 'resume' || t === 'resume.pdf') { window.open('BenAlvaroResume.pdf', '_blank', 'noopener'); return print('Opening Resume.pdf…'); }
-      if (t === 'predictor' || t === 'basketball') { print('Opening Predictor.app…'); setTimeout(() => { location.href = 'basketball.html'; }, 400); return; }
+      if (t === 'predictor' || t === 'basketball' || t === 'predictor.app') { print('Opening Predictor.app…'); setTimeout(() => { location.href = 'basketball.html'; }, 400); return; }
       if (['m26', 'cissa', 'f1'].includes(t)) { run('proj:' + t); return print(`Opened ${t} in Projects.`); }
       if (OPENABLE[t]) { openWin(OPENABLE[t]); return print(`Opened ${esc(t)}.`); }
-      print(`Couldn't find "${esc(t)}". Try: projects, timeline, now, snake, gym, contact.`);
+      if (raw.startsWith('blog/')) await fillBlog();
+      const { node } = resolve(raw);
+      if (node && node.type !== 'dir') { openNode(node); return print(`Opened ${esc(raw)}.`); }
+      if (node) { cwd = resolve(raw).path; setPrompt(); return print(`(${esc(raw)} is a folder, so you're in it now.)`); }
+      print(`Couldn't find "${esc(raw)}". Try: projects, timeline, telemetry, paint, github, snake.`);
     },
+    telemetry: () => cmds.open(['telemetry']), paint: () => cmds.open(['paint']), github: () => cmds.open(['github']), repos: () => cmds.open(['github']),
+    brain: () => cmds.open(['brain']), snake: () => cmds.open(['snake']), achievements: () => cmds.open(['achievements']),
+    screensaver: () => { print('Starting the screensaver. Move the mouse to come back.'); setTimeout(() => run('saver'), 500); },
     theme: a => { const t = (a[0] || '').toLowerCase(); if (!['dark', 'light', 'auto'].includes(t)) return print('Usage: theme dark | light | auto'); prefs.theme = t; applyPrefs(); try { localStorage.setItem('benos-prefs', JSON.stringify(prefs)); } catch (e) {} print(`Theme set to ${t}.`); },
     benfetch: () => print(`<b>ben@benos</b>
-<span class="dim">OS      </span>BenOS 13
+<span class="dim">OS      </span>BenOS 14
 <span class="dim">Host    </span>University of Melbourne
 <span class="dim">Kernel  </span>Zephyr (on the M26)
+<span class="dim">Uptime  </span>${uptime()}
 <span class="dim">Langs   </span>Python, C/C++, Java, TypeScript, SQL
 <span class="dim">Model   </span>QNet 11 → 256 → 3
 <span class="dim">Scores  </span>WAM 84 · ATAR 97.2
@@ -1042,30 +1399,51 @@ f1           F1 Analytics Platform: what drives lap times
     contact: () => print(`email     me@benalv.dev
 linkedin  <a href="https://linkedin.com/in/ben-alvaro" target="_blank" rel="noopener">linkedin.com/in/ben-alvaro</a>
 github    <a href="https://github.com/macapps13" target="_blank" rel="noopener">github.com/macapps13</a>`),
+    fortune: () => print(FORTUNES[Math.floor(Math.random() * FORTUNES.length)]),
+    uptime: () => print(`up ${uptime()}, 1 user, load average: 0.13 0.13 0.13`),
+    history: () => print(hist.map((h, i) => `${String(i + 1).padStart(4)}  ${esc(h)}`).join('\n')),
+    man: a => { const c = (a[0] || '').toLowerCase(); print(MAN[c] ? MAN[c] : c && cmds[c] ? `${esc(c)}: no manual entry, but it does work. Try it.` : 'What manual page do you want? Try: man ls'); },
+    rm: a => { if (a.join(' ').includes('-rf')) { emit('rmrf'); print('Nice try. BenOS is read-only, and so is its owner on weekends.'); } else print('rm: read-only file system'); },
+    vim: () => print('You are now trapped in vim. Just kidding. Type :q to... no, just keep typing commands.'),
     clear: () => { out.innerHTML = ''; },
     date: () => print(new Date().toString()),
     echo: a => print(esc(a.join(' '))),
     sudo: a => {
-      if (a.join(' ').toLowerCase() === 'hire ben') { print('Access granted. Opening Contact…'); setTimeout(() => openWin('mail'), 400); }
+      if (a.join(' ').toLowerCase() === 'hire ben') { emit('hire'); print('Access granted. Opening Contact…'); setTimeout(() => openWin('mail'), 400); }
       else print('ben is not in the sudoers file. Try: sudo hire ben');
     },
     exit: () => closeWin($('#win-terminal')),
   };
+  function uptime() {
+    const s = Math.floor((Date.now() - bootedAt) / 1000), m = Math.floor(s / 60);
+    return m ? `${m} min${m === 1 ? '' : 's'}, ${s % 60} s` : `${s} s`;
+  }
   function exec(line) {
-    print(`<span class="dim">ben@benos ~ %</span> ${esc(line)}`);
+    print(`<span class="dim">${esc(promptStr())}</span> ${esc(line)}`);
     const [c, ...args] = line.trim().split(/\s+/);
     if (!c) return;
     hist.push(line); hi = hist.length;
+    emit('cmd', { cmd: c.toLowerCase() });
     (cmds[c.toLowerCase()] || (() => print(`Unknown command: ${esc(c)}. Type help.`)))(args);
   }
   input.addEventListener('keydown', e => {
     if (e.key === 'Enter') { exec(input.value); input.value = ''; }
     else if (e.key === 'ArrowUp') { if (hi > 0) input.value = hist[--hi]; e.preventDefault(); }
     else if (e.key === 'ArrowDown') { input.value = hi < hist.length - 1 ? hist[++hi] : (hi = hist.length, ''); e.preventDefault(); }
-    else if (e.key === 'Tab') { e.preventDefault(); const m = Object.keys(cmds).filter(k => k.startsWith(input.value)); if (m.length === 1) input.value = m[0] + ' '; }
+    else if (e.key === 'Tab') {
+      e.preventDefault();
+      const v = input.value, sp = v.lastIndexOf(' ');
+      if (sp < 0) { const m = Object.keys(cmds).filter(k => k.startsWith(v)); if (m.length === 1) input.value = m[0] + ' '; else if (m.length > 1) print(m.join('  ')); return; }
+      const word = v.slice(sp + 1), slash = word.lastIndexOf('/'), dirPart = word.slice(0, slash + 1), base = word.slice(slash + 1);
+      const { node } = resolve(dirPart || '');
+      if (!node || node.type !== 'dir') return;
+      const m = Object.keys(node.kids).filter(n => n.startsWith(base) && (base.startsWith('.') || !node.kids[n].hidden));
+      if (m.length === 1) input.value = v.slice(0, sp + 1) + dirPart + m[0] + (node.kids[m[0]].type === 'dir' ? '/' : '');
+      else if (m.length > 1) print(m.join('  '));
+    }
   });
   term.addEventListener('click', () => { if (!getSelection().toString()) input.focus({ preventScroll: true }); });
-  print('BenOS 13. Type <b>help</b> to see what you can do.\n');
+  print('BenOS 14. Type <b>help</b> to see what you can do, or <b>ls</b> to look around.\n');
 
   // ---------- Blog ----------
   const blog = { posts: [], loading: null, current: null };
@@ -1108,6 +1486,7 @@ github    <a href="https://github.com/macapps13" target="_blank" rel="noopener">
     const p = list.find(x => x.slug === slug);
     if (!p) return showPostList();
     blog.current = p;
+    emit('read', { slug });
     $('#blog-list').hidden = true; $('#blog-post').hidden = false;
     $('#post-date').textContent = fmtDate(p.date); $('#post-title').textContent = p.title;
     $('#post-url').hidden = true; $('#post-copy').textContent = 'Copy link';
@@ -1167,6 +1546,9 @@ github    <a href="https://github.com/macapps13" target="_blank" rel="noopener">
     b.onclick = () => { p = 100; };
     try { sessionStorage.setItem('benos-booted', '1'); } catch (e) {}
   }
+
+  // ---------- Public API for the apps in assets/apps/ ----------
+  window.BenOS = { $, $$, emit, openWin, closeWin, focusWin, run, isList, bitmapSVG, BITMAPS, prefs, reduce, esc, print, FIND };
 
   // ---------- Initial state ----------
   applyView();
@@ -1263,10 +1645,13 @@ github    <a href="https://github.com/macapps13" target="_blank" rel="noopener">
   function endGame(score) {
     const st = stats[mode];
     st.runs++; st.best = Math.max(st.best, score);
+    emit('snake:end', { mode, score });
     if (mode === 'learn') {
       learner.nGames++;
       learner.trainLong();
       history.push(score); chartDirty = true;
+      const last = history.slice(-10);
+      if (last.length === 10) emit('snake:avg', { avg: last.reduce((a, b) => a + b, 0) / 10 });
     }
     game.reset();
     showStats();
@@ -1350,6 +1735,7 @@ github    <a href="https://github.com/macapps13" target="_blank" rel="noopener">
   });
   setMode('ai');
   requestAnimationFrame(loop);
+  BenOS.snake = { trained, game, get net() { return net(); }, get mode() { return mode; } };
   const keyMap = { ArrowRight: 0, d: 0, ArrowDown: 1, s: 1, ArrowLeft: 2, a: 2, ArrowUp: 3, w: 3 };
   addEventListener('keydown', e => {
     if (mode !== 'you' || !visible || !(e.key in keyMap)) return;
@@ -1359,5 +1745,11 @@ github    <a href="https://github.com/macapps13" target="_blank" rel="noopener">
   $$('#pad button').forEach(b => b.addEventListener('click', () => { pendingDir = +b.dataset.dir; }));
 })();
 </script>
+<script src="assets/apps/achievements.js"></script>
+<script src="assets/apps/brain.js"></script>
+<script src="assets/apps/telemetry.js"></script>
+<script src="assets/apps/paint.js"></script>
+<script src="assets/apps/repos.js"></script>
+<script src="assets/apps/saver.js"></script>
 </body>
 </html>

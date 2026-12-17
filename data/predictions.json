@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17T19:47:03Z",
+  "updated": "2026-12-17T23:36:39Z",
   "gameDate": "2026-12-17",
   "season": "2026-27",
   "rating": "Average point differential per regular-season game this season",
@@ -23,9 +23,9 @@
       "logisticWinProb": 0.5823,
       "normalWinProb": 0.5913,
       "fairOdds": 1.704,
-      "marketOdds": 1.735,
-      "homeOdds": 2.16,
-      "awayOdds": 1.735,
+      "marketOdds": 1.758,
+      "homeOdds": 2.12,
+      "awayOdds": 1.758,
       "book": "FanDuel"
     },
     {
@@ -47,9 +47,9 @@
       "logisticWinProb": 0.5761,
       "normalWinProb": 0.5844,
       "fairOdds": 1.723,
-      "marketOdds": 3.8,
-      "homeOdds": 1.286,
-      "awayOdds": 3.8,
+      "marketOdds": 3.4,
+      "homeOdds": 1.339,
+      "awayOdds": 3.4,
       "book": "FanDuel"
     },
     {
@@ -71,9 +71,9 @@
       "logisticWinProb": 0.5708,
       "normalWinProb": 0.5785,
       "fairOdds": 1.74,
-      "marketOdds": 2.46,
-      "homeOdds": 1.575,
-      "awayOdds": 2.46,
+      "marketOdds": 2.54,
+      "homeOdds": 1.543,
+      "awayOdds": 2.54,
       "book": "FanDuel"
     }
   ]

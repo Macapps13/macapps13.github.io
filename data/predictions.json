@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18T19:49:37Z",
+  "updated": "2026-12-18T23:40:43Z",
   "gameDate": "2026-12-18",
   "season": "2026-27",
   "rating": "Average point differential per regular-season game this season",
@@ -24,7 +24,7 @@
       "normalWinProb": 0.7582,
       "fairOdds": 1.341,
       "marketOdds": 1.595,
-      "homeOdds": 2.4,
+      "homeOdds": 2.42,
       "awayOdds": 1.595,
       "book": "FanDuel"
     },
@@ -47,9 +47,9 @@
       "logisticWinProb": 0.7653,
       "normalWinProb": 0.7942,
       "fairOdds": 1.282,
-      "marketOdds": 1.37,
-      "homeOdds": 3.2,
-      "awayOdds": 1.37,
+      "marketOdds": 1.278,
+      "homeOdds": 3.9,
+      "awayOdds": 1.278,
       "book": "FanDuel"
     },
     {
@@ -71,9 +71,9 @@
       "logisticWinProb": 0.5208,
       "normalWinProb": 0.523,
       "fairOdds": 1.916,
-      "marketOdds": 2.22,
-      "homeOdds": 2.22,
-      "awayOdds": 1.694,
+      "marketOdds": 2.36,
+      "homeOdds": 2.36,
+      "awayOdds": 1.617,
       "book": "FanDuel"
     },
     {
@@ -95,9 +95,9 @@
       "logisticWinProb": 0.8684,
       "normalWinProb": 0.905,
       "fairOdds": 1.128,
-      "marketOdds": 1.169,
-      "homeOdds": 1.169,
-      "awayOdds": 5.4,
+      "marketOdds": 1.182,
+      "homeOdds": 1.182,
+      "awayOdds": 5.1,
       "book": "FanDuel"
     },
     {
@@ -119,9 +119,9 @@
       "logisticWinProb": 0.6539,
       "normalWinProb": 0.6707,
       "fairOdds": 1.51,
-      "marketOdds": 1.562,
-      "homeOdds": 2.5,
-      "awayOdds": 1.562,
+      "marketOdds": 1.633,
+      "homeOdds": 2.32,
+      "awayOdds": 1.633,
       "book": "FanDuel"
     },
     {
@@ -143,9 +143,9 @@
       "logisticWinProb": 0.6753,
       "normalWinProb": 0.6945,
       "fairOdds": 1.46,
-      "marketOdds": 1.926,
-      "homeOdds": 1.926,
-      "awayOdds": 1.926,
+      "marketOdds": 1.893,
+      "homeOdds": 1.893,
+      "awayOdds": 1.962,
       "book": "FanDuel"
     },
     {
@@ -167,9 +167,9 @@
       "logisticWinProb": 0.7409,
       "normalWinProb": 0.7671,
       "fairOdds": 1.326,
-      "marketOdds": 1.256,
-      "homeOdds": 1.256,
-      "awayOdds": 4.1,
+      "marketOdds": 1.247,
+      "homeOdds": 1.247,
+      "awayOdds": 4.2,
       "book": "FanDuel"
     },
     {
@@ -215,9 +215,9 @@
       "logisticWinProb": 0.7497,
       "normalWinProb": 0.7769,
       "fairOdds": 1.31,
-      "marketOdds": 1.4,
-      "homeOdds": 3.05,
-      "awayOdds": 1.4,
+      "marketOdds": 1.408,
+      "homeOdds": 3.0,
+      "awayOdds": 1.408,
       "book": "FanDuel"
     },
     {
@@ -239,9 +239,9 @@
       "logisticWinProb": 0.5872,
       "normalWinProb": 0.5967,
       "fairOdds": 1.689,
-      "marketOdds": 1.658,
-      "homeOdds": 1.658,
-      "awayOdds": 2.28,
+      "marketOdds": 1.794,
+      "homeOdds": 1.794,
+      "awayOdds": 2.08,
       "book": "FanDuel"
     },
     {
@@ -287,9 +287,9 @@
       "logisticWinProb": 0.8455,
       "normalWinProb": 0.8811,
       "fairOdds": 1.158,
-      "marketOdds": 1.169,
-      "homeOdds": 1.169,
-      "awayOdds": 5.4,
+      "marketOdds": 1.161,
+      "homeOdds": 1.161,
+      "awayOdds": 5.6,
       "book": "FanDuel"
     }
   ]

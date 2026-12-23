@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22T20:52:55Z",
+  "updated": "2026-12-23T00:27:16Z",
   "gameDate": "2026-12-22",
   "season": "2026-27",
   "rating": "Average point differential per regular-season game this season",
@@ -11,10 +11,10 @@
       "homeTricode": "WAS",
       "awayTricode": "TOR",
       "tipoff": "2026-12-23T00:00:00Z",
-      "status": "7:00 pm ET",
-      "gameStatus": 1,
-      "homeScore": 0,
-      "awayScore": 0,
+      "status": "Q1 5:42",
+      "gameStatus": 2,
+      "homeScore": 18,
+      "awayScore": 6,
       "homeRating": -6.3793,
       "awayRating": 0.3929,
       "homePlayed": 29,
@@ -23,9 +23,9 @@
       "logisticWinProb": 0.6927,
       "normalWinProb": 0.7137,
       "fairOdds": 1.422,
-      "marketOdds": 1.962,
-      "homeOdds": 1.893,
-      "awayOdds": 1.962,
+      "marketOdds": 1.847,
+      "homeOdds": 2.0,
+      "awayOdds": 1.847,
       "book": "FanDuel"
     },
     {
@@ -47,9 +47,9 @@
       "logisticWinProb": 0.5353,
       "normalWinProb": 0.5391,
       "fairOdds": 1.861,
-      "marketOdds": 2.0,
-      "homeOdds": 1.847,
-      "awayOdds": 2.0,
+      "marketOdds": 1.926,
+      "homeOdds": 1.926,
+      "awayOdds": 1.926,
       "book": "FanDuel"
     },
     {
@@ -71,9 +71,9 @@
       "logisticWinProb": 0.5619,
       "normalWinProb": 0.5686,
       "fairOdds": 1.769,
-      "marketOdds": 1.794,
-      "homeOdds": 2.08,
-      "awayOdds": 1.794,
+      "marketOdds": 1.685,
+      "homeOdds": 2.24,
+      "awayOdds": 1.685,
       "book": "FanDuel"
     }
   ]
